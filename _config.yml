@@ -3,15 +3,15 @@
 # -----------------------------------------------------------------------------
 
 title: blank # the website title (if blank, full name will be used instead)
-first_name: DeepMed Analytics
+first_name: DeepMed
 middle_name:
-last_name: Consulting
+last_name: Analytics
 email: deepmedanalytics@gmail.com
 description: > # the ">" symbol means to ignore newlines until "footer_text:"
-  DeepMed Analytics is a consulting firm that provides data analysis, AI and machine learning services to the healthcare industry.
+  DeepMed Analytics builds Idea Assay, which checks product ideas against real launches, and DeepThinker, a panel of AI models that argue your decision and give a verdict.
 footer_text: >
-  Copyright 2024 DeepMed Analytics. All rights reserved.
-keywords: healthcare consulting, medical data analysis, healthcare analytics, artificial intelligence healthcare, machine learning healthcare, AI consulting, medical technology consulting, healthcare data science, medical AI solutions, healthcare digital transformation
+  All rights reserved.
+keywords: Idea Assay, DeepThinker, product idea validation, AI panel discussion, AI agents, decision making
 lang: en # the language of your site (for example: en, fr, cn, ru, etc.)
 icon: 💡 # the emoji used as the favicon (alternatively, provide image name in /assets/img/)
 

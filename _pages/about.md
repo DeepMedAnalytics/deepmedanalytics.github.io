@@ -2,11 +2,11 @@
 layout: about
 title: About
 permalink: /
-subtitle: <i>for data analysis, AI and machine learning in healthcare.</i>
+subtitle: <i>We build Idea Assay and DeepThinker.</i>
 
 profile:
   align: right
-  image: deepmed_logo_20250527.png
+  image: deepmed_logo_20261206.png
   image_circular: true # crops the image to make it circular
   more_info: >
     <p><a href="mailto:deepmedanalytics@gmail.com">DeepMedAnalytics@gmail.com</a></p>
@@ -16,8 +16,20 @@ selected_papers: false # includes a list of papers marked as "selected={true}"
 social: true # includes social icons at the bottom of the page
 ---
 
-Welcome to DeepMed Analytics, where innovation meets precision in diagnostics and therapeutics. Founded by a team with deep expertise in clinical AI, biomedicine, and genomics, DeepMed Analytics is committed to transforming healthcare through data-driven insights. Our focus is on decoding complex biological and clinical data to unlock new potential in diagnostics, bioinformatics, and genomics, providing our clients with actionable intelligence that accelerates the path from discovery to patient care.
+DeepMed Analytics builds two products for people deciding what to build next and how to go about it.
 
-Our team combines unique backgrounds in clinical trial design, human genetics, biostatistics, and computational biology, allowing us to deliver customized solutions for drug development, diagnostics, and precision medicine. With experience spanning clinical trial analytics to AI-driven biomarker discovery, DeepMed Analytics is a trusted partner for biotech companies, healthcare organizations, and research institutions.
+### Idea Assay
 
-From predictive modeling to genomic data analysis, DeepMed Analytics empowers healthcare professionals to make informed decisions. Together, we are building a future where personalized care and advanced diagnostics redefine the standards of patient care. Let us help you navigate the complexities of healthcare innovation.
+Check a product idea against real launches. Describe your idea in one sentence, and Idea Assay finds the closest launches from Product Hunt, Uneed, Fazier and Awwwards: what they do, what they charge, and how they did when we checked again later.
+
+**[Try Idea Assay →](https://idea-assay.vercel.app/)**
+
+### DeepThinker
+
+A panel of AI models for decisions where one AI would just agree with you. A Supporter and a Critic argue your question round by round, and after every round a Judge gives a verdict, says how confident it is, and asks for the evidence it is missing.
+
+Your AI agent can run the panel for you: paste one line into Muse, Claude Code, Codex or Hermes and it sets itself up.
+
+**[DeepThinker for agents →](/deepthinker-for-agents/)** &nbsp; **[Open DeepThinker →](https://deepthinker-ai.vercel.app/)**
+
+Questions or feedback? Use the [contact form](/contact/).

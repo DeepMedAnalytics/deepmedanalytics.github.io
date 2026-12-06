@@ -17,11 +17,9 @@ nav_order: 7
     <label for="inquiry_type">Choose type of inquiry:</label><br>
     <select id="inquiry_type" name="inquiry_type" required>
         <option value="General Inquiry">General Inquiry</option>
-        <option value="Clinical AI">Clinical AI</option>
-        <option value="Clinical Trials">Clinical Trials</option>
-        <option value="Biostatistics">Biostatistics</option>
-        <option value="Bioinformatics">Bioinformatics</option>
-        <option value="Genomics">Genomics</option>
+        <option value="Idea Assay">Idea Assay</option>
+        <option value="DeepThinker">DeepThinker</option>
+        <option value="Partnership">Partnership</option>
     </select><br><br>
 
     <label for="message">Message:</label><br>
