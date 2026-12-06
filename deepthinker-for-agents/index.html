@@ -1,230 +1,831 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>DeepThinker for agents: a panel of AI models your agent can ask</title>
-<meta name="description" content="Paste one line into Muse, Claude Code, Codex or Hermes. Your agent puts hard decisions to a panel: two top AI models argue as Supporter and Critic, a Judge rules after every round, and your agent brings back the verdict.">
-<link rel="canonical" href="https://deepmedanalytics.github.io/deepthinker-for-agents/">
-<link rel="icon" type="image/png" href="img/logo.png">
-<meta property="og:type" content="website">
-<meta property="og:title" content="DeepThinker for agents">
-<meta property="og:description" content="Your agent asks a panel of AI models before it answers you. Two models argue, a Judge rules after every round.">
-<meta property="og:url" content="https://deepmedanalytics.github.io/deepthinker-for-agents/">
-<meta property="og:image" content="https://deepmedanalytics.github.io/deepthinker-for-agents/img/og.png">
-<meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="https://deepmedanalytics.github.io/deepthinker-for-agents/img/og.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-NSSJJBK4SH"></script>
-<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-NSSJJBK4SH');</script>
-<style>
-:root{--band:#14174a;--deep:#0b0d2e;--ink:#15172e;--mute:#585d7d;--line:#e2e4f0;--card:#f6f6fc;--acc:#3b4bd8;--soft:#cfd3ff}
-*{box-sizing:border-box;min-width:0}
-html{scroll-behavior:smooth;scroll-padding-top:70px}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
-body{margin:0;background:#fff;color:var(--ink);font:17px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
-img{max-width:100%;height:auto;display:block}
-a{color:var(--acc)}
-h1,h2,h3{font-family:'Space Grotesk',sans-serif;letter-spacing:-.02em;line-height:1.06;margin:0}
-h1{font-size:clamp(36px,5.2vw,62px);text-wrap:balance}
-h2{font-size:clamp(28px,3.4vw,42px);text-wrap:balance}
-h3{font-size:22px}
-.wrap{max-width:1200px;margin:0 auto;padding:0 max(5vw,16px)}
-.dark{background:var(--band);color:#fff;position:relative;overflow:hidden}
-.dark::before{content:"";position:absolute;inset:0;background:radial-gradient(800px 560px at 88% 12%,#3b4bd8 0,transparent 62%),radial-gradient(640px 460px at 4% 112%,#7b3fd1 0,transparent 62%);pointer-events:none}
-.dark>*{position:relative}
-.top{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:20px 0;flex-wrap:wrap}
-.brand{display:flex;align-items:center;gap:10px;color:#fff;text-decoration:none;font:700 20px 'Space Grotesk',sans-serif}
-.brand img{width:36px;height:36px}
-.brand span{opacity:.75;font-weight:500}
-.top nav{display:flex;gap:4px;flex-wrap:wrap}
-.top nav a{color:#e6e8ff;text-decoration:none;padding:8px 12px;border-radius:8px;font-size:15px}
-.top nav a:hover{background:rgba(255,255,255,.1)}
-.hero{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:48px;align-items:center;padding:36px 0 72px}
-.sub{color:var(--soft);font-size:20px;margin:20px 0 0;max-width:36em}
-.one{display:flex;gap:10px;margin-top:28px;flex-wrap:wrap}
-.one code{flex:1 1 360px;background:var(--deep);border:1px solid #4a52c9;border-radius:12px;padding:14px 16px;font:500 15.5px/1.45 'JetBrains Mono',monospace;color:#e6e8ff;overflow-wrap:anywhere}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:12px 20px;border-radius:12px;font:600 16px Inter,sans-serif;text-decoration:none;border:1px solid transparent;cursor:pointer}
-.btn.w{background:#fff;color:var(--band)}
-.btn.o{background:transparent;color:#fff;border-color:rgba(255,255,255,.45)}
-.btn.p{background:var(--acc);color:#fff}
-.btn:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid #8e9bff;outline-offset:2px}
-.ctas{display:flex;gap:12px;flex-wrap:wrap;margin-top:18px}
-.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:24px;align-items:center}
-.chips small{color:var(--soft);font-size:15px;margin-right:4px}
-.chip{border:1px solid rgba(255,255,255,.35);border-radius:999px;padding:5px 13px;font-size:15px}
-.chip.on{background:#fff;color:var(--band);font-weight:600;border-color:#fff}
-.note{color:var(--soft);font-size:15px;margin-top:14px}
-.phone{width:min(100%,370px);margin-left:auto;border-radius:46px;background:#05061a;padding:13px;box-shadow:0 40px 90px rgba(0,0,0,.5);border:1px solid #3a3f8f}
-.screen{border-radius:34px;background:#f6f6fb;overflow:hidden;color:#16182f}
-.ph-top{height:58px;display:flex;align-items:flex-end;justify-content:center;padding-bottom:9px;font:600 15px Inter;border-bottom:1px solid #e3e4ef;background:#fff}
-.msgs{padding:14px;display:flex;flex-direction:column;gap:9px;font-size:14px;line-height:1.42}
-.b{max-width:86%;padding:9px 12px;border-radius:17px}
-.b.you{align-self:flex-end;background:var(--acc);color:#fff;border-bottom-right-radius:5px}
-.b.ag{align-self:flex-start;background:#fff;border:1px solid #e3e4ef;border-bottom-left-radius:5px}
-.cap{color:var(--soft);font-size:13.5px;text-align:center;margin-top:12px}
-section.s{padding:clamp(56px,7vw,96px) 0;border-bottom:1px solid var(--line)}
-.lead{color:var(--mute);font-size:19px;max-width:44em;margin:14px 0 0}
-.steps{list-style:none;padding:0;margin:40px 0 0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;counter-reset:s}
-.steps li{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px}
-.steps li::before{counter-increment:s;content:counter(s);display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--band);color:#fff;font:700 19px 'Space Grotesk';margin-bottom:14px}
-.steps p{margin:8px 0 0;color:var(--mute);font-size:16px}
-.feat{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:48px;align-items:center;margin-top:64px}
-.feat:nth-of-type(even){grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr)}
-.feat:nth-of-type(even) .ft{order:2}
-.feat p{color:var(--mute);margin:12px 0 0}
-.feat figure{margin:0;border-radius:16px;overflow:hidden;border:1px solid var(--line);box-shadow:0 24px 60px rgba(20,23,74,.14)}
-.real{font-size:14px;color:var(--mute);margin-top:12px}
-.agents{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin-top:36px}
-.agent{border:1px solid var(--line);border-radius:14px;padding:18px;background:#fff}
-.agent b{font:700 19px 'Space Grotesk';display:block}
-.agent code{font:500 13.5px 'JetBrains Mono',monospace;color:var(--mute);overflow-wrap:anywhere}
-.price{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin-top:36px}
-.pc{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px}
-.pc .n{font:700 clamp(30px,3.4vw,40px)/1 'Space Grotesk';color:var(--band);white-space:nowrap}
-.pc p{margin:10px 0 0;color:var(--mute);font-size:16px}
-.faq{margin-top:28px;display:grid;gap:12px;max-width:860px}
-details{border:1px solid var(--line);border-radius:14px;padding:16px 20px;background:#fff}
-summary{cursor:pointer;font-weight:600;font-size:18px;list-style-position:outside}
-details p{color:var(--mute);margin:10px 0 0}
-.end{text-align:left;padding:clamp(56px,7vw,96px) 0}
-.end .one{max-width:760px}
-footer{background:var(--deep);color:#aab0f0;font-size:15px;padding:28px 0}
-footer .wrap{display:flex;gap:16px;justify-content:space-between;flex-wrap:wrap}
-footer a{color:#e6e8ff}
-.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--band);color:#fff;padding:10px 16px;border-radius:10px;opacity:0;transition:opacity .2s;pointer-events:none}
-.toast.on{opacity:1}
-@media(max-width:900px){.hero{grid-template-columns:minmax(0,1fr);gap:40px}.phone{margin:0 auto}.steps{grid-template-columns:repeat(2,minmax(0,1fr))}.feat,.feat:nth-of-type(even){grid-template-columns:minmax(0,1fr);gap:24px}.feat:nth-of-type(even) .ft{order:0}}
-@media(max-width:560px){.steps{grid-template-columns:minmax(0,1fr)}.top nav{display:none}.sub{font-size:18px}}
-</style>
-</head>
-<body>
-<header class="dark">
-  <div class="wrap">
-    <div class="top">
-      <a class="brand" href="#"><img src="img/logo.png" alt="">DeepThinker <span>for agents</span></a>
-      <nav aria-label="Page"><a href="#how">How it works</a><a href="#panel">The panel</a><a href="#agents">Agents</a><a href="#pricing">Pricing</a><a href="#faq">FAQ</a></nav>
-    </div>
-    <div class="hero">
-      <div>
-        <h1>Your agent asks a panel of AI models before it answers you</h1>
-        <p class="sub">Ask one AI about your plan and it usually agrees with you. With DeepThinker, your agent puts the decision to a panel instead: two top models argue it out, a Judge rules after every round, and your agent brings back the verdict.</p>
-        <div class="one"><code id="ol">Read https://deepthinker-ai.vercel.app/setup.md and set up DeepThinker for me</code><button class="btn w" data-copy>Copy</button></div>
-        <div class="chips"><small>Paste it into</small><span class="chip on">Muse</span><span class="chip">Claude Code</span><span class="chip">Codex</span><span class="chip">Hermes</span><span class="chip">any agent</span></div>
-        <div class="ctas"><a class="btn o" href="https://deepthinker-ai.vercel.app/demo?utm_source=landing&amp;utm_medium=github-pages&amp;utm_campaign=agents">See a real run</a><a class="btn o" href="https://deepthinker-ai.vercel.app/?utm_source=landing&amp;utm_medium=github-pages&amp;utm_campaign=agents">Open the web app</a></div>
-        <p class="note">Setup is free. New accounts get 500 credits.</p>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>DeepThinker for agents: a panel of AI models your agent can ask</title>
+    <meta
+      name="description"
+      content="Paste one line into Muse, Claude Code, Codex or Hermes. Your agent puts hard decisions to a panel: two top AI models argue as Supporter and Critic, a Judge rules after every round, and your agent brings back the verdict."
+    />
+    <link rel="canonical" href="https://deepmedanalytics.github.io/deepthinker-for-agents/" />
+    <link rel="icon" type="image/png" href="img/logo.png" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="DeepThinker for agents" />
+    <meta
+      property="og:description"
+      content="Your agent asks a panel of AI models before it answers you. Two models argue, a Judge rules after every round."
+    />
+    <meta property="og:url" content="https://deepmedanalytics.github.io/deepthinker-for-agents/" />
+    <meta property="og:image" content="https://deepmedanalytics.github.io/deepthinker-for-agents/img/og.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:image" content="https://deepmedanalytics.github.io/deepthinker-for-agents/img/og.png" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap"
+      rel="stylesheet"
+    />
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-NSSJJBK4SH"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag() {
+        dataLayer.push(arguments);
+      }
+      gtag("js", new Date());
+      gtag("config", "G-NSSJJBK4SH");
+    </script>
+    <style>
+      :root {
+        --band: #14174a;
+        --deep: #0b0d2e;
+        --ink: #15172e;
+        --mute: #585d7d;
+        --line: #e2e4f0;
+        --card: #f6f6fc;
+        --acc: #3b4bd8;
+        --soft: #cfd3ff;
+      }
+      * {
+        box-sizing: border-box;
+        min-width: 0;
+      }
+      html {
+        scroll-behavior: smooth;
+        scroll-padding-top: 70px;
+      }
+      @media (prefers-reduced-motion: reduce) {
+        html {
+          scroll-behavior: auto;
+        }
+      }
+      body {
+        margin: 0;
+        background: #fff;
+        color: var(--ink);
+        font:
+          17px/1.6 Inter,
+          system-ui,
+          sans-serif;
+        overflow-x: clip;
+      }
+      img {
+        max-width: 100%;
+        height: auto;
+        display: block;
+      }
+      a {
+        color: var(--acc);
+      }
+      h1,
+      h2,
+      h3 {
+        font-family: "Space Grotesk", sans-serif;
+        letter-spacing: -0.02em;
+        line-height: 1.06;
+        margin: 0;
+      }
+      h1 {
+        font-size: clamp(36px, 5.2vw, 62px);
+        text-wrap: balance;
+      }
+      h2 {
+        font-size: clamp(28px, 3.4vw, 42px);
+        text-wrap: balance;
+      }
+      h3 {
+        font-size: 22px;
+      }
+      .wrap {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 0 max(5vw, 16px);
+      }
+      .dark {
+        background: var(--band);
+        color: #fff;
+        position: relative;
+        overflow: hidden;
+      }
+      .dark::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: radial-gradient(800px 560px at 88% 12%, #3b4bd8 0, transparent 62%),
+          radial-gradient(640px 460px at 4% 112%, #7b3fd1 0, transparent 62%);
+        pointer-events: none;
+      }
+      .dark > * {
+        position: relative;
+      }
+      .top {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        padding: 20px 0;
+        flex-wrap: wrap;
+      }
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        color: #fff;
+        text-decoration: none;
+        font:
+          700 20px "Space Grotesk",
+          sans-serif;
+      }
+      .brand img {
+        width: 36px;
+        height: 36px;
+      }
+      .brand span {
+        opacity: 0.75;
+        font-weight: 500;
+      }
+      .top nav {
+        display: flex;
+        gap: 4px;
+        flex-wrap: wrap;
+      }
+      .top nav a {
+        color: #e6e8ff;
+        text-decoration: none;
+        padding: 8px 12px;
+        border-radius: 8px;
+        font-size: 15px;
+      }
+      .top nav a:hover {
+        background: rgba(255, 255, 255, 0.1);
+      }
+      .hero {
+        display: grid;
+        grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+        gap: 48px;
+        align-items: center;
+        padding: 36px 0 72px;
+      }
+      .sub {
+        color: var(--soft);
+        font-size: 20px;
+        margin: 20px 0 0;
+        max-width: 36em;
+      }
+      .one {
+        display: flex;
+        gap: 10px;
+        margin-top: 28px;
+        flex-wrap: wrap;
+      }
+      .one code {
+        flex: 1 1 360px;
+        background: var(--deep);
+        border: 1px solid #4a52c9;
+        border-radius: 12px;
+        padding: 14px 16px;
+        font:
+          500 15.5px/1.45 "JetBrains Mono",
+          monospace;
+        color: #e6e8ff;
+        overflow-wrap: anywhere;
+      }
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        min-height: 48px;
+        padding: 12px 20px;
+        border-radius: 12px;
+        font:
+          600 16px Inter,
+          sans-serif;
+        text-decoration: none;
+        border: 1px solid transparent;
+        cursor: pointer;
+      }
+      .btn.w {
+        background: #fff;
+        color: var(--band);
+      }
+      .btn.o {
+        background: transparent;
+        color: #fff;
+        border-color: rgba(255, 255, 255, 0.45);
+      }
+      .btn.p {
+        background: var(--acc);
+        color: #fff;
+      }
+      .btn:focus-visible,
+      button:focus-visible,
+      a:focus-visible {
+        outline: 3px solid #8e9bff;
+        outline-offset: 2px;
+      }
+      .ctas {
+        display: flex;
+        gap: 12px;
+        flex-wrap: wrap;
+        margin-top: 18px;
+      }
+      .chips {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin-top: 24px;
+        align-items: center;
+      }
+      .chips small {
+        color: var(--soft);
+        font-size: 15px;
+        margin-right: 4px;
+      }
+      .chip {
+        border: 1px solid rgba(255, 255, 255, 0.35);
+        border-radius: 999px;
+        padding: 5px 13px;
+        font-size: 15px;
+      }
+      .chip.on {
+        background: #fff;
+        color: var(--band);
+        font-weight: 600;
+        border-color: #fff;
+      }
+      .note {
+        color: var(--soft);
+        font-size: 15px;
+        margin-top: 14px;
+      }
+      .phone {
+        width: min(100%, 370px);
+        margin-left: auto;
+        border-radius: 46px;
+        background: #05061a;
+        padding: 13px;
+        box-shadow: 0 40px 90px rgba(0, 0, 0, 0.5);
+        border: 1px solid #3a3f8f;
+      }
+      .screen {
+        border-radius: 34px;
+        background: #f6f6fb;
+        overflow: hidden;
+        color: #16182f;
+      }
+      .ph-top {
+        height: 58px;
+        display: flex;
+        align-items: flex-end;
+        justify-content: center;
+        padding-bottom: 9px;
+        font: 600 15px Inter;
+        border-bottom: 1px solid #e3e4ef;
+        background: #fff;
+      }
+      .msgs {
+        padding: 14px;
+        display: flex;
+        flex-direction: column;
+        gap: 9px;
+        font-size: 14px;
+        line-height: 1.42;
+      }
+      .b {
+        max-width: 86%;
+        padding: 9px 12px;
+        border-radius: 17px;
+      }
+      .b.you {
+        align-self: flex-end;
+        background: var(--acc);
+        color: #fff;
+        border-bottom-right-radius: 5px;
+      }
+      .b.ag {
+        align-self: flex-start;
+        background: #fff;
+        border: 1px solid #e3e4ef;
+        border-bottom-left-radius: 5px;
+      }
+      .cap {
+        color: var(--soft);
+        font-size: 13.5px;
+        text-align: center;
+        margin-top: 12px;
+      }
+      section.s {
+        padding: clamp(56px, 7vw, 96px) 0;
+        border-bottom: 1px solid var(--line);
+      }
+      .lead {
+        color: var(--mute);
+        font-size: 19px;
+        max-width: 44em;
+        margin: 14px 0 0;
+      }
+      .steps {
+        list-style: none;
+        padding: 0;
+        margin: 40px 0 0;
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 18px;
+        counter-reset: s;
+      }
+      .steps li {
+        background: var(--card);
+        border: 1px solid var(--line);
+        border-radius: 16px;
+        padding: 22px;
+      }
+      .steps li::before {
+        counter-increment: s;
+        content: counter(s);
+        display: grid;
+        place-items: center;
+        width: 40px;
+        height: 40px;
+        border-radius: 50%;
+        background: var(--band);
+        color: #fff;
+        font: 700 19px "Space Grotesk";
+        margin-bottom: 14px;
+      }
+      .steps p {
+        margin: 8px 0 0;
+        color: var(--mute);
+        font-size: 16px;
+      }
+      .feat {
+        display: grid;
+        grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+        gap: 48px;
+        align-items: center;
+        margin-top: 64px;
+      }
+      .feat:nth-of-type(even) {
+        grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr);
+      }
+      .feat:nth-of-type(even) .ft {
+        order: 2;
+      }
+      .feat p {
+        color: var(--mute);
+        margin: 12px 0 0;
+      }
+      .feat figure {
+        margin: 0;
+        border-radius: 16px;
+        overflow: hidden;
+        border: 1px solid var(--line);
+        box-shadow: 0 24px 60px rgba(20, 23, 74, 0.14);
+      }
+      .real {
+        font-size: 14px;
+        color: var(--mute);
+        margin-top: 12px;
+      }
+      .agents {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        gap: 14px;
+        margin-top: 36px;
+      }
+      .agent {
+        border: 1px solid var(--line);
+        border-radius: 14px;
+        padding: 18px;
+        background: #fff;
+      }
+      .agent b {
+        font: 700 19px "Space Grotesk";
+        display: block;
+      }
+      .agent code {
+        font:
+          500 13.5px "JetBrains Mono",
+          monospace;
+        color: var(--mute);
+        overflow-wrap: anywhere;
+      }
+      .price {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+        gap: 14px;
+        margin-top: 36px;
+      }
+      .pc {
+        background: var(--card);
+        border: 1px solid var(--line);
+        border-radius: 16px;
+        padding: 22px;
+      }
+      .pc .n {
+        font: 700 clamp(30px, 3.4vw, 40px) / 1 "Space Grotesk";
+        color: var(--band);
+        white-space: nowrap;
+      }
+      .pc p {
+        margin: 10px 0 0;
+        color: var(--mute);
+        font-size: 16px;
+      }
+      .faq {
+        margin-top: 28px;
+        display: grid;
+        gap: 12px;
+        max-width: 860px;
+      }
+      details {
+        border: 1px solid var(--line);
+        border-radius: 14px;
+        padding: 16px 20px;
+        background: #fff;
+      }
+      summary {
+        cursor: pointer;
+        font-weight: 600;
+        font-size: 18px;
+        list-style-position: outside;
+      }
+      details p {
+        color: var(--mute);
+        margin: 10px 0 0;
+      }
+      .end {
+        text-align: left;
+        padding: clamp(56px, 7vw, 96px) 0;
+      }
+      .end .one {
+        max-width: 760px;
+      }
+      footer {
+        background: var(--deep);
+        color: #aab0f0;
+        font-size: 15px;
+        padding: 28px 0;
+      }
+      footer .wrap {
+        display: flex;
+        gap: 16px;
+        justify-content: space-between;
+        flex-wrap: wrap;
+      }
+      footer a {
+        color: #e6e8ff;
+      }
+      .toast {
+        position: fixed;
+        left: 50%;
+        bottom: 20px;
+        transform: translateX(-50%);
+        background: var(--band);
+        color: #fff;
+        padding: 10px 16px;
+        border-radius: 10px;
+        opacity: 0;
+        transition: opacity 0.2s;
+        pointer-events: none;
+      }
+      .toast.on {
+        opacity: 1;
+      }
+      @media (max-width: 900px) {
+        .hero {
+          grid-template-columns: minmax(0, 1fr);
+          gap: 40px;
+        }
+        .phone {
+          margin: 0 auto;
+        }
+        .steps {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+        .feat,
+        .feat:nth-of-type(even) {
+          grid-template-columns: minmax(0, 1fr);
+          gap: 24px;
+        }
+        .feat:nth-of-type(even) .ft {
+          order: 0;
+        }
+      }
+      @media (max-width: 560px) {
+        .steps {
+          grid-template-columns: minmax(0, 1fr);
+        }
+        .top nav {
+          display: none;
+        }
+        .sub {
+          font-size: 18px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="dark">
+      <div class="wrap">
+        <div class="top">
+          <a class="brand" href="#"><img src="img/logo.png" alt="" />DeepThinker <span>for agents</span></a>
+          <nav aria-label="Page">
+            <a href="#how">How it works</a><a href="#panel">The panel</a><a href="#agents">Agents</a><a href="#pricing">Pricing</a
+            ><a href="#faq">FAQ</a>
+          </nav>
+        </div>
+        <div class="hero">
+          <div>
+            <h1>Your agent asks a panel of AI models before it answers you</h1>
+            <p class="sub">
+              Ask one AI about your plan and it usually agrees with you. With DeepThinker, your agent puts the decision to a panel instead: two top
+              models argue it out, a Judge rules after every round, and your agent brings back the verdict.
+            </p>
+            <div class="one">
+              <code id="ol">Read https://deepthinker-ai.vercel.app/setup.md and set up DeepThinker for me</code
+              ><button class="btn w" data-copy>Copy</button>
+            </div>
+            <div class="chips">
+              <small>Paste it into</small><span class="chip on">Muse</span><span class="chip">Claude Code</span><span class="chip">Codex</span
+              ><span class="chip">Hermes</span><span class="chip">any agent</span>
+            </div>
+            <div class="ctas">
+              <a class="btn o" href="https://deepthinker-ai.vercel.app/demo?utm_source=landing&amp;utm_medium=github-pages&amp;utm_campaign=agents"
+                >See a real run</a
+              ><a class="btn o" href="https://deepthinker-ai.vercel.app/?utm_source=landing&amp;utm_medium=github-pages&amp;utm_campaign=agents"
+                >Open the web app</a
+              >
+            </div>
+            <p class="note">Setup is free. New accounts get 500 credits.</p>
+          </div>
+          <div>
+            <div
+              class="phone"
+              role="img"
+              aria-label="A chat in which an agent sets up DeepThinker, suggests questions, quotes the cost and reports a verdict"
+            >
+              <div class="screen">
+                <div class="ph-top">Your agent</div>
+                <div class="msgs">
+                  <div class="b you">Read https://deepthinker-ai.vercel.app/setup.md and set up DeepThinker for me</div>
+                  <div class="b ag">
+                    DeepThinker is set up. Three questions you might put to the panel: 1) Should your SaaS offer an annual plan at launch, or only
+                    monthly? 2) Is now the right time to hire your first salesperson? 3) …
+                  </div>
+                  <div class="b you">The first one. Spend at most 300 credits.</div>
+                  <div class="b ag">Creating the discussion and round 1 come to about 80 credits. Go ahead?</div>
+                  <div class="b you">Yes.</div>
+                  <div class="b ag">
+                    Verdict, low confidence: offer annual as an optional plan with monthly as the default, but only if annual billing won't delay your
+                    launch. The Judge asks how many of your 8 interested firms would prepay a year. Run round 2 with your answer?
+                  </div>
+                </div>
+              </div>
+            </div>
+            <p class="cap">Taken from a real test run of the skill</p>
+          </div>
+        </div>
       </div>
-      <div>
-        <div class="phone" role="img" aria-label="A chat in which an agent sets up DeepThinker, suggests questions, quotes the cost and reports a verdict">
-          <div class="screen">
-            <div class="ph-top">Your agent</div>
-            <div class="msgs">
-              <div class="b you">Read https://deepthinker-ai.vercel.app/setup.md and set up DeepThinker for me</div>
-              <div class="b ag">DeepThinker is set up. Three questions you might put to the panel: 1) Should your SaaS offer an annual plan at launch, or only monthly? 2) Is now the right time to hire your first salesperson? 3) …</div>
-              <div class="b you">The first one. Spend at most 300 credits.</div>
-              <div class="b ag">Creating the discussion and round 1 come to about 80 credits. Go ahead?</div>
-              <div class="b you">Yes.</div>
-              <div class="b ag">Verdict, low confidence: offer annual as an optional plan with monthly as the default, but only if annual billing won't delay your launch. The Judge asks how many of your 8 interested firms would prepay a year. Run round 2 with your answer?</div>
+    </header>
+
+    <main>
+      <section class="s" id="how">
+        <div class="wrap">
+          <h2>One line to set up, then just talk to your agent</h2>
+          <p class="lead">Your agent does the setup and runs the panel. You choose the question and approve the cost.</p>
+          <ol class="steps">
+            <li>
+              <h3>Paste the line</h3>
+              <p>Your agent downloads the skill, checks every file against published checksums, and runs a self-test. Free.</p>
+            </li>
+            <li>
+              <h3>Create a key</h3>
+              <p>Your agent sends a link. Sign in with Google, create an API key, and hand it over the way your agent asks.</p>
+            </li>
+            <li>
+              <h3>Pick a question</h3>
+              <p>Your agent suggests three, based on what it knows about your work. Or ask your own. It quotes the cost and waits for your yes.</p>
+            </li>
+            <li>
+              <h3>Get the verdict</h3>
+              <p>The answer, how confident the Judge is, the reasons with sources, and what it still needs. Share it as a link or PDF.</p>
+            </li>
+          </ol>
+        </div>
+      </section>
+
+      <section class="s" id="panel">
+        <div class="wrap">
+          <h2>What happens on the panel</h2>
+          <p class="lead">
+            These screenshots come from one real three-round run on the question: is there room to launch an AI meeting scribe in 2026, and at what
+            price?
+          </p>
+
+          <div class="feat">
+            <div class="ft">
+              <h3>Two models argue your decision</h3>
+              <p>
+                A Supporter and a Critic, each on a different top model, chosen daily from the most-used paid models on OpenRouter. From round 2 on,
+                each one has to answer the other's points.
+              </p>
+            </div>
+            <figure>
+              <img src="img/panel.webp" alt="Supporter and Critic columns with key points and evidence" width="1400" height="857" loading="lazy" />
+            </figure>
+          </div>
+
+          <div class="feat">
+            <div class="ft">
+              <h3>A Judge rules after every round</h3>
+              <p>
+                You get an answer, not a summary of both sides: a recommendation with a confidence level, what would change it, and the searches and
+                questions that could settle it.
+              </p>
+            </div>
+            <figure>
+              <img
+                src="img/verdict.webp"
+                alt="Verdict after round 1 with confidence, a note on what could change it, and the Judge's questions"
+                width="1400"
+                height="881"
+                loading="lazy"
+              />
+            </figure>
+          </div>
+
+          <div class="feat">
+            <div class="ft">
+              <h3>Evidence the panel has to cite</h3>
+              <p>
+                When the Judge asks for evidence, your agent runs the searches: web, news, markets and recent product launches. Results arrive as
+                numbered cards that the panel has to cite, and claims are checked against them.
+              </p>
+            </div>
+            <figure>
+              <img
+                src="img/evidence.webp"
+                alt="Round 2 inputs with evidence cards, and both sides citing them"
+                width="1400"
+                height="833"
+                loading="lazy"
+              />
+            </figure>
+          </div>
+
+          <div class="feat">
+            <div class="ft">
+              <h3>The verdict moves with the facts</h3>
+              <p>
+                Between rounds, your agent answers the Judge's questions from what it knows and asks you the rest. It runs another round only when
+                that could change the answer.
+              </p>
+            </div>
+            <figure>
+              <img src="img/timeline.webp" alt="Verdicts after rounds 1, 2 and 3 getting more specific" width="1400" height="917" loading="lazy" />
+            </figure>
+          </div>
+          <p class="real">
+            The output is unedited.
+            <a href="https://deepthinker-ai.vercel.app/demo?utm_source=landing&amp;utm_medium=github-pages&amp;utm_campaign=agents"
+              >Read the whole run</a
+            >, no sign-in needed.
+          </p>
+        </div>
+      </section>
+
+      <section class="s" id="agents">
+        <div class="wrap">
+          <h2>Works with the agent you already use</h2>
+          <p class="lead">
+            Any agent that can read a web page and run Python 3.9 or later. The skill is a SKILL.md and a small CLI that uses only Python's standard
+            library: no pip install and no virtual environment.
+          </p>
+          <div class="agents">
+            <div class="agent"><b>Muse</b><code>~/workspace/custom-skills/deepthinker/</code></div>
+            <div class="agent"><b>Claude Code</b><code>~/.claude/skills/deepthinker/</code></div>
+            <div class="agent"><b>Codex CLI</b><code>~/.codex/skills/deepthinker/</code></div>
+            <div class="agent"><b>Hermes</b><code>~/.hermes/skills/research/deepthinker/</code></div>
+            <div class="agent"><b>Anything else</b><code>any folder it can read again later</code></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="s" id="pricing">
+        <div class="wrap">
+          <h2>Pay only for what runs</h2>
+          <p class="lead">
+            Your agent quotes the cost before every discussion and round. When your credits run low it sends you a checkout link; it never pays on its
+            own.
+          </p>
+          <div class="price">
+            <div class="pc">
+              <div class="n">Free</div>
+              <p>Setup, the self-test and the read-only checks.</p>
+            </div>
+            <div class="pc">
+              <div class="n">500 credits</div>
+              <p>Included with every new account.</p>
+            </div>
+            <div class="pc">
+              <div class="n">$5</div>
+              <p>Buys 5,000 credits. Model calls are billed by token at the model's price, plus a fixed markup.</p>
+            </div>
+            <div class="pc">
+              <div class="n">~80 credits</div>
+              <p>What creating a discussion and running round 1 cost in our test run.</p>
             </div>
           </div>
         </div>
-        <p class="cap">Taken from a real test run of the skill</p>
+      </section>
+
+      <section class="s" id="faq">
+        <div class="wrap">
+          <h2>Questions</h2>
+          <div class="faq">
+            <details>
+              <summary>What does my agent send to DeepThinker?</summary>
+              <p>
+                A short brief of what the decision turns on: the question, the facts it knows and your answers to the Judge. The brief is stored with
+                the discussion so later rounds can see it. For strictly sensitive details your agent offers to keep it unstored.
+              </p>
+            </details>
+            <details>
+              <summary>Where does the API key live?</summary>
+              <p>In your agent's own secret store, set up the way your agent normally handles keys. The key is shown once when you create it.</p>
+            </details>
+            <details>
+              <summary>Can other people see my discussions?</summary>
+              <p>
+                No, not unless you share one. A shared link is public and can be indexed by search engines, and unsharing takes the page down right
+                away. Every discussion your agent runs also appears in your DeepThinker web account.
+              </p>
+            </details>
+            <details>
+              <summary>How does the skill stay up to date?</summary>
+              <p>
+                The CLI sends its release stamp with each call. When a newer release exists, your agent tells you in one line and updates only if you
+                say yes, checking the new files against their checksums first.
+              </p>
+            </details>
+            <details>
+              <summary>Can I use DeepThinker without an agent?</summary>
+              <p>
+                Yes. The
+                <a href="https://deepthinker-ai.vercel.app/?utm_source=landing&amp;utm_medium=github-pages&amp;utm_campaign=agents">web app</a> runs
+                the same panels, with your choice of models, roles and specialties.
+              </p>
+            </details>
+          </div>
+        </div>
+      </section>
+
+      <section class="dark">
+        <div class="wrap end">
+          <h2>Give your agent a panel</h2>
+          <p class="sub">Paste this into your agent. Setup takes about a minute and costs nothing.</p>
+          <div class="one">
+            <code>Read https://deepthinker-ai.vercel.app/setup.md and set up DeepThinker for me</code><button class="btn w" data-copy>Copy</button>
+          </div>
+          <div class="ctas">
+            <a class="btn o" href="https://deepthinker-ai.vercel.app/demo?utm_source=landing&amp;utm_medium=github-pages&amp;utm_campaign=agents"
+              >See a real run</a
+            >
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div class="wrap">
+        <span>DeepThinker is made by <a href="https://deepmedanalytics.github.io/">DeepMed Analytics</a>.</span>
+        <span
+          ><a href="https://deepthinker-ai.vercel.app/legal/terms">Terms</a> · <a href="https://deepthinker-ai.vercel.app/legal/privacy">Privacy</a> ·
+          <a href="https://deepthinker-ai.vercel.app/docs#agent">Docs</a></span
+        >
       </div>
-    </div>
-  </div>
-</header>
-
-<main>
-<section class="s" id="how"><div class="wrap">
-  <h2>One line to set up, then just talk to your agent</h2>
-  <p class="lead">Your agent does the setup and runs the panel. You choose the question and approve the cost.</p>
-  <ol class="steps">
-    <li><h3>Paste the line</h3><p>Your agent downloads the skill, checks every file against published checksums, and runs a self-test. Free.</p></li>
-    <li><h3>Create a key</h3><p>Your agent sends a link. Sign in with Google, create an API key, and hand it over the way your agent asks.</p></li>
-    <li><h3>Pick a question</h3><p>Your agent suggests three, based on what it knows about your work. Or ask your own. It quotes the cost and waits for your yes.</p></li>
-    <li><h3>Get the verdict</h3><p>The answer, how confident the Judge is, the reasons with sources, and what it still needs. Share it as a link or PDF.</p></li>
-  </ol>
-</div></section>
-
-<section class="s" id="panel"><div class="wrap">
-  <h2>What happens on the panel</h2>
-  <p class="lead">These screenshots come from one real three-round run on the question: is there room to launch an AI meeting scribe in 2026, and at what price?</p>
-
-  <div class="feat"><div class="ft"><h3>Two models argue your decision</h3><p>A Supporter and a Critic, each on a different top model, chosen daily from the most-used paid models on OpenRouter. From round 2 on, each one has to answer the other's points.</p></div>
-  <figure><img src="img/panel.webp" alt="Supporter and Critic columns with key points and evidence" width="1400" height="857" loading="lazy"></figure></div>
-
-  <div class="feat"><div class="ft"><h3>A Judge rules after every round</h3><p>You get an answer, not a summary of both sides: a recommendation with a confidence level, what would change it, and the searches and questions that could settle it.</p></div>
-  <figure><img src="img/verdict.webp" alt="Verdict after round 1 with confidence, a note on what could change it, and the Judge's questions" width="1400" height="881" loading="lazy"></figure></div>
-
-  <div class="feat"><div class="ft"><h3>Evidence the panel has to cite</h3><p>When the Judge asks for evidence, your agent runs the searches: web, news, markets and recent product launches. Results arrive as numbered cards that the panel has to cite, and claims are checked against them.</p></div>
-  <figure><img src="img/evidence.webp" alt="Round 2 inputs with evidence cards, and both sides citing them" width="1400" height="833" loading="lazy"></figure></div>
-
-  <div class="feat"><div class="ft"><h3>The verdict moves with the facts</h3><p>Between rounds, your agent answers the Judge's questions from what it knows and asks you the rest. It runs another round only when that could change the answer.</p></div>
-  <figure><img src="img/timeline.webp" alt="Verdicts after rounds 1, 2 and 3 getting more specific" width="1400" height="917" loading="lazy"></figure></div>
-  <p class="real">The output is unedited. <a href="https://deepthinker-ai.vercel.app/demo?utm_source=landing&amp;utm_medium=github-pages&amp;utm_campaign=agents">Read the whole run</a>, no sign-in needed.</p>
-</div></section>
-
-<section class="s" id="agents"><div class="wrap">
-  <h2>Works with the agent you already use</h2>
-  <p class="lead">Any agent that can read a web page and run Python 3.9 or later. The skill is a SKILL.md and a small CLI that uses only Python's standard library: no pip install and no virtual environment.</p>
-  <div class="agents">
-    <div class="agent"><b>Muse</b><code>~/workspace/custom-skills/deepthinker/</code></div>
-    <div class="agent"><b>Claude Code</b><code>~/.claude/skills/deepthinker/</code></div>
-    <div class="agent"><b>Codex CLI</b><code>~/.codex/skills/deepthinker/</code></div>
-    <div class="agent"><b>Hermes</b><code>~/.hermes/skills/research/deepthinker/</code></div>
-    <div class="agent"><b>Anything else</b><code>any folder it can read again later</code></div>
-  </div>
-</div></section>
-
-<section class="s" id="pricing"><div class="wrap">
-  <h2>Pay only for what runs</h2>
-  <p class="lead">Your agent quotes the cost before every discussion and round. When your credits run low it sends you a checkout link; it never pays on its own.</p>
-  <div class="price">
-    <div class="pc"><div class="n">Free</div><p>Setup, the self-test and the read-only checks.</p></div>
-    <div class="pc"><div class="n">500 credits</div><p>Included with every new account.</p></div>
-    <div class="pc"><div class="n">$5</div><p>Buys 5,000 credits. Model calls are billed by token at the model's price, plus a fixed markup.</p></div>
-    <div class="pc"><div class="n">~80 credits</div><p>What creating a discussion and running round 1 cost in our test run.</p></div>
-  </div>
-</div></section>
-
-<section class="s" id="faq"><div class="wrap">
-  <h2>Questions</h2>
-  <div class="faq">
-    <details><summary>What does my agent send to DeepThinker?</summary><p>A short brief of what the decision turns on: the question, the facts it knows and your answers to the Judge. The brief is stored with the discussion so later rounds can see it. For strictly sensitive details your agent offers to keep it unstored.</p></details>
-    <details><summary>Where does the API key live?</summary><p>In your agent's own secret store, set up the way your agent normally handles keys. The key is shown once when you create it.</p></details>
-    <details><summary>Can other people see my discussions?</summary><p>No, not unless you share one. A shared link is public and can be indexed by search engines, and unsharing takes the page down right away. Every discussion your agent runs also appears in your DeepThinker web account.</p></details>
-    <details><summary>How does the skill stay up to date?</summary><p>The CLI sends its release stamp with each call. When a newer release exists, your agent tells you in one line and updates only if you say yes, checking the new files against their checksums first.</p></details>
-    <details><summary>Can I use DeepThinker without an agent?</summary><p>Yes. The <a href="https://deepthinker-ai.vercel.app/?utm_source=landing&amp;utm_medium=github-pages&amp;utm_campaign=agents">web app</a> runs the same panels, with your choice of models, roles and specialties.</p></details>
-  </div>
-</div></section>
-
-<section class="dark"><div class="wrap end">
-  <h2>Give your agent a panel</h2>
-  <p class="sub">Paste this into your agent. Setup takes about a minute and costs nothing.</p>
-  <div class="one"><code>Read https://deepthinker-ai.vercel.app/setup.md and set up DeepThinker for me</code><button class="btn w" data-copy>Copy</button></div>
-  <div class="ctas"><a class="btn o" href="https://deepthinker-ai.vercel.app/demo?utm_source=landing&amp;utm_medium=github-pages&amp;utm_campaign=agents">See a real run</a></div>
-</div></section>
-</main>
-
-<footer><div class="wrap">
-  <span>DeepThinker is made by <a href="https://deepmedanalytics.github.io/">DeepMed Analytics</a>.</span>
-  <span><a href="https://deepthinker-ai.vercel.app/legal/terms">Terms</a> · <a href="https://deepthinker-ai.vercel.app/legal/privacy">Privacy</a> · <a href="https://deepthinker-ai.vercel.app/docs#agent">Docs</a></span>
-</div></footer>
-<div class="toast" id="toast" role="status"></div>
-<script>
-{
-const ONE = "Read https://deepthinker-ai.vercel.app/setup.md and set up DeepThinker for me";
-const toast = document.getElementById("toast");
-let t;
-document.querySelectorAll("[data-copy]").forEach(b => b.addEventListener("click", async () => {
-  let msg = "Copied. Paste it into your agent.";
-  try { await navigator.clipboard.writeText(ONE); if (window.gtag) gtag("event", "copy_one_liner"); }
-  catch { msg = "Copy was blocked. Select the line and copy it."; }
-  toast.textContent = msg; toast.classList.add("on"); clearTimeout(t); t = setTimeout(() => toast.classList.remove("on"), 1800);
-}));
-}
-</script>
-</body>
+    </footer>
+    <div class="toast" id="toast" role="status"></div>
+    <script>
+      {
+        const ONE = "Read https://deepthinker-ai.vercel.app/setup.md and set up DeepThinker for me";
+        const toast = document.getElementById("toast");
+        let t;
+        document.querySelectorAll("[data-copy]").forEach((b) =>
+          b.addEventListener("click", async () => {
+            let msg = "Copied. Paste it into your agent.";
+            try {
+              await navigator.clipboard.writeText(ONE);
+              if (window.gtag) gtag("event", "copy_one_liner");
+            } catch {
+              msg = "Copy was blocked. Select the line and copy it.";
+            }
+            toast.textContent = msg;
+            toast.classList.add("on");
+            clearTimeout(t);
+            t = setTimeout(() => toast.classList.remove("on"), 1800);
+          })
+        );
+      }
+    </script>
+  </body>
 </html>

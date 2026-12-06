@@ -21,4 +21,3 @@ Welcome to DeepMed Analytics, where innovation meets precision in diagnostics an
 Our team combines unique backgrounds in clinical trial design, human genetics, biostatistics, and computational biology, allowing us to deliver customized solutions for drug development, diagnostics, and precision medicine. With experience spanning clinical trial analytics to AI-driven biomarker discovery, DeepMed Analytics is a trusted partner for biotech companies, healthcare organizations, and research institutions.
 
 From predictive modeling to genomic data analysis, DeepMed Analytics empowers healthcare professionals to make informed decisions. Together, we are building a future where personalized care and advanced diagnostics redefine the standards of patient care. Let us help you navigate the complexities of healthcare innovation.
-

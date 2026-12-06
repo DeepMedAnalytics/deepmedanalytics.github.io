@@ -7,7 +7,6 @@ nav: true
 nav_order: 7
 ---
 
-
 <form action="https://formspree.io/f/xnnqjbge" method="POST">
     <label for="name">Name:</label><br>
     <input type="text" id="name" name="name" required><br><br>
@@ -27,7 +26,7 @@ nav_order: 7
 
     <label for="message">Message:</label><br>
     <textarea id="message" name="message" rows="5" columns="100" required></textarea><br><br>
-    
-    <input type="submit" value="Send">
-</form>
 
+    <input type="submit" value="Send">
+
+</form>
