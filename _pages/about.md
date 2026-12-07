@@ -30,6 +30,6 @@ A panel of AI models for decisions where one AI would just agree with you. A Sup
 
 Your AI agent can run the panel for you: paste one line into Muse, Claude Code, Codex or Hermes and it sets itself up.
 
-**[DeepThinker for agents →](/deepthinker-for-agents/)** &nbsp; **[Open DeepThinker →](https://deepthinker-ai.vercel.app/)**
+**[Open DeepThinker →](https://deepthinker-ai.vercel.app/)**
 
 Questions or feedback? Use the [contact form](/contact/).

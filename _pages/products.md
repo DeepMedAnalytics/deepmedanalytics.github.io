@@ -10,6 +10,4 @@ children:
     permalink: https://idea-assay.vercel.app/
   - title: DeepThinker
     permalink: https://deepthinker-ai.vercel.app/
-  - title: DeepThinker for agents
-    permalink: /deepthinker-for-agents/
 ---
